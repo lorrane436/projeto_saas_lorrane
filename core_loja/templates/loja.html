@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+<h2 class="mb-4 fw-bold">Lista de Produtos</h2>
+<table class="table bg-white shadow-sm rounded">
+    <thead class="table-light">
+        <tr>
+            <th style="width: 75%">Nome</th>
+            <th>Preço</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in produtos %}
+        <tr>
+            <td class="fw-semibold">{{ p.nome }}</td>
+            <td>R$ {{ p.preco }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2" class="text-muted text-center py-3">Nenhum produto cadastrado.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
